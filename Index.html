@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clínica Veterinaria Huellas & Bigotes - Cuidado profesional para tus mascotas.">
+    <title>Veterinaria Huellas & Bigotes 🐾</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* VARIABLES Y DISEÑO PERSONALIZADO */
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #18BC9C;
+            --accent-color: #F39C12;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: var(--primary-color);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar { background-color: var(--primary-color); }
+        .nav-link:hover { color: var(--secondary-color) !important; }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 85vh;
+            background: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee') no-repeat center center;
+            background-size: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Secciones */
+        .section-padding { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Cards de Servicios */
+        .service-card {
+            border: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .service-card img { height: 200px; object-fit: cover; }
+
+        /* Equipo */
+        .team-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        /* TESTIMONIOS Y ANIMACIONES SOLICITADAS */
+        .testimonial-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            border: 4px solid;
+            animation: rainbowBorder 4s linear infinite; /* Borde Arcoíris */
+        }
+
+        @keyframes rainbowBorder {
+            0% { border-color: #ff0000; }
+            25% { border-color: #f39c12; }
+            50% { border-color: #18bc9c; }
+            75% { border-color: #3498db; }
+            100% { border-color: #ff0000; }
+        }
+
+        .client-img {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            border: 3px solid #333;
+            margin-bottom: 10px;
+            animation: heartBeat 1.5s infinite; /* Efecto Latido */
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Controles carrusel fuera */
+        .carousel-control-prev { left: -100px; filter: invert(1); }
+        .carousel-control-next { right: -100px; filter: invert(1); }
+
+        /* Contacto */
+        .contact-card {
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .contact-card:hover { transform: scale(1.05); }
+        
+        /* Footer */
+        footer { background: var(--primary-color); color: white; }
+        .social-icons a { color: white; font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+        .social-icons a:hover { color: var(--accent-color); }
+
+        @media (max-width: 992px) {
+            .carousel-control-prev, .carousel-control-next { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🐾 HUELLAS & BIGOTES</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonios">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section">
+        <div class="hero-overlay">
+            <div class="text-center text-white px-3">
+                <h1 class="display-3 fw-bold">Amor y Salud para tu Mascota 🐶🐱</h1>
+                <p class="lead">Expertos veterinarios dedicados al bienestar de tus mejores amigos.</p>
+                <a href="#contacto" class="btn btn-warning btn-lg fw-bold mt-3 shadow">¡AGENDAR CITA AHORA!</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="servicios" class="section-padding container">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 service-card">
+                    <img src="https://purina.com.do/sites/default/files/2022-10/purina-consulta-veterinaria-para-mascotas-lo-que-debes-saber.jpg" class="card-img-top" alt="Consulta">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-user-doctor fa-2x mb-3 text-success"></i>
+                        <h5 class="fw-bold">Consulta General</h5>
+                        <p>Evaluaciones completas y chequeos preventivos para una vida larga.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 service-card">
+                    <img src="https://holavet.com.ar/wp-content/uploads/2022/04/close-up-on-veterinarian-taking-care-of-pet-1.webp" class="card-img-top" alt="Cirugía">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-kit-medical fa-2x mb-3 text-danger"></i>
+                        <h5 class="fw-bold">Cirugías</h5>
+                        <p>Procedimientos seguros con tecnología de vanguardia y expertos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 service-card">
+                    <img src="https://neozoo.com.ar/wp-content/uploads/2023/06/Iconos-e-imagenes-09.png" class="card-img-top" alt="Peluquería">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-scissors fa-2x mb-3 text-warning"></i>
+                        <h5 class="fw-bold">Peluquería</h5>
+                        <p>Estética y aseo profundo para que tu mascota luzca increíble.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipo" class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="section-title">Nuestro Equipo Médico</h2>
+            <div class="row g-5">
+                <div class="col-md-4">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" class="team-img" alt="Dra. Ana">
+                    <h4>Dra. Ana López</h4>
+                    <p class="text-secondary fw-bold">Especialista en Cirugía</p>
+                    <p>Más de 15 años salvando vidas con pasión y dedicación.</p>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" class="team-img" alt="Dr. Carlos">
+                    <h4>Dr. Carlos Méndez</h4>
+                    <p class="text-secondary fw-bold">Médico Internista</p>
+                    <p>Experto en diagnóstico clínico y tratamiento de enfermedades.</p>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" class="team-img" alt="Dra. Laura">
+                    <h4>Dra. Laura Gómez</h4>
+                    <p class="text-secondary fw-bold">Dermatóloga</p>
+                    <p>Especialista en alergias y cuidado del pelaje animal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="section-padding bg-dark text-white">
+        <div class="container">
+            <h2 class="section-title text-white">Lo que dicen nuestros clientes</h2>
+            <div id="clientCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/men/1.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Pedro Ruiz</h6>
+                                    <p class="small text-muted">"¡Atención increíble! 🐕"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/women/2.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">María Sosa</h6>
+                                    <p class="small text-muted">"Los mejores en SD. 🐈"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/men/3.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Luis Gil</h6>
+                                    <p class="small text-muted">"Muy limpios y rápidos. ✨"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/women/4.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Rosa Marte</h6>
+                                    <p class="small text-muted">"Dra. Ana es un ángel. 👼"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/men/5.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Juan Pérez</h6>
+                                    <p class="small text-muted">"Precios excelentes. 💰"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/women/6.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Ana De la Cruz</h6>
+                                    <p class="small text-muted">"Amo su peluquería. 🐩"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/men/7.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Ramón Polanco</h6>
+                                    <p class="small text-muted">"Muy profesionales. 👍"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/women/8.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Luz Mejía</h6>
+                                    <p class="small text-muted">"Salvaron a mi gato. 🐾"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/men/9.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Jorge Díaz</h6>
+                                    <p class="small text-muted">"Recomendados 100%. ⭐"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="testimonial-card">
+                                    <img src="https://randomuser.me/api/portraits/women/10.jpg" class="client-img" alt="User">
+                                    <h6 class="text-dark">Elena Rivas</h6>
+                                    <p class="small text-muted">"Trato muy humano. ❤️"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#clientCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#clientCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-padding container">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="contact-card card bg-primary text-white p-4 h-100 shadow text-center">
+                    <i class="fa-solid fa-phone-volume fa-4x mb-4 text-warning"></i>
+                    <h3>Llámanos Directo</h3>
+                    <p class="display-6 fw-bold">(809) 555-2026</p>
+                    <p>Santo Domingo, Rep. Dominicana</p>
+                    <a href="https://wa.me/18095552026" class="btn btn-success btn-lg mt-3">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form id="vetForm" class="p-4 bg-white border rounded shadow">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre Completo</label>
+                        <input type="text" id="userName" class="form-control" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" id="userEmail" class="form-control" placeholder="juan@correo.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Motivo de Consulta</label>
+                        <textarea id="userMsg" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 py-3 fw-bold">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5">
+        <div class="container text-center">
+            <div class="social-icons mb-4">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <p><i class="fa-solid fa-location-dot"></i> Av. Churchill, Plaza Roble, Local 4B, Santo Domingo, RD.</p>
+            <p><i class="fa-solid fa-clock"></i> Lun - Vie: 8AM - 8PM | Sáb: 9AM - 2PM</p>
+            <p class="mt-4 small">&copy; 2026 Clínica Veterinaria Huellas & Bigotes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <i class="fa-solid fa-envelope-circle-check fa-4x text-success mb-3"></i>
+                    <h3>¡Listo para enviar! 📧✈️</h3>
+                    <p>Hemos detectado que tu aplicación de correo se está abriendo. Por favor, confirma el envío en ella. ¡Guau-gracias!</p>
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('vetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const msg = document.getElementById('userMsg').value;
+
+            // Simulación de envío por mailto
+            const mailtoLink = `mailto:citas@huellasybigotes.com?subject=Consulta de ${name}&body=Nombre: ${name}%0DEmail: ${email}%0DMensaje: ${msg}`;
+            
+            // Abrir el enlace de correo
+            window.location.href = mailtoLink;
+
+            // Mostrar el modal de confirmación al detectar el evento
+            const myModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            setTimeout(() => {
+                myModal.show();
+                this.reset();
+            }, 800);
+        });
+    </script>
+</body>
+</html>
